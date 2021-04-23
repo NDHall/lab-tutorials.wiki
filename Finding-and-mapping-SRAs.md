@@ -7,12 +7,12 @@ As researchers we often need to download publicly available datasets and use the
 There are multiple effective ways to search the SRA, I am going to demonstrate how to do it starting from the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy/) page. 
 
 * Begin by entering your organism of interest
+![Species Page](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/Ecor_tax_search.png)
 
-![Image of NCBI Taxonomy Search for Eleusine coracana](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/Ecor_tax_page.png)
 
 
 * Navigate to the species page and select SRA Experiments from the Entrez records
-![Species Page](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/Ecor_tax_search.png)
+![Image of NCBI Taxonomy Search for Eleusine coracana](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/Ecor_tax_page.png)
 
 * Select `Send results to Run selector` at the top of the screen
 ![Selection of run selector](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/select_run_selector.png)
