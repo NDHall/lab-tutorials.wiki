@@ -8,12 +8,17 @@ There are multiple effective ways to search the SRA, I am going to demonstrate h
 
 * Begin by entering your organism of interest
 
+![Image of NCBI Taxonomy Search for Eleusine coracana](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/Ecor_tax_page.png)
+
 
 * Navigate to the species page and select SRA Experiments from the Entrez records
+![Species Page](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/Ecor_tax_search.png)
 
 * Select `Send results to Run selector` at the top of the screen
+![Selection of run selector](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/select_run_selector.png)
 
 * Select Runs that match your criteria. You can use Facets from the `Filters List`, or just check boxes in the `Found Items` results and download results as an `Accession List`
+![get list of accessions](https://github.com/NDHall/lab-tutorials/blob/main/images/hisat2_sra_tutorial/run_selector.png)
 
 * Now use the SRA Accessions to build your hisat2 mapping. Below is a template of a script for running an SRA mapping job on a Torque queue. You may need to play with mapping flags. It is worth it to read through the [hisat2 manual](http://daehwankimlab.github.io/hisat2/manual/) or help screen.
 
