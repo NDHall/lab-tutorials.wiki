@@ -95,9 +95,12 @@ MT249005.1	Bs.00g231840.m01	22.150	307	200	5	1137	1430	595	875	7.88e-13	73.9
 * So there is a lot of information here to deal with. First notice that we are only looking at the first 10 lines of output. This is to make the output more bitesized. The full output is 390 lines long. A fairly small output for computers, but a real pain to scroll through. I have also chosen `-outfmt 7` this outputs blast results in a tab delimited format with labels. The labels are really useful especially as you are starting out, or if you are using custom columns. More on this later. 
 
 
+
 ### Output Breakdown
 
 I have put in some arrows highlighting how field labels relate to columns. A couple things to note. This output format may have multiple hits per query or subject sequence. This is something to consider as you filter for best blast hits. 
+
+![Screen shot of above output with arrows highlighting the connection between label and column](https://github.com/NDHall/lab-tutorials/blob/main/images/basic_blast/Labeled_BLAST_outfmt7.png)
 
 ## Nucleotide {Query} -> Protein {Subject} (blastx)
 ```
