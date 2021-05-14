@@ -26,7 +26,7 @@ returns
 
 R11.sf	R12.sf	R14.sf	R2.sf	R4.sf	R5.sf	R6.sf	R8.sf	S11.sf	S13.sf	S15.sf	S17.sf	S18.sf	S19.sf	S20.sf	S3.sf
 ```
-We have 16 total samples 8 R and 8 S. Small enough that we could run a simple cut command could be written by hand.
+We have 16 total samples 8 R and 8 S. Small enough that we could run a simple cut command which could be written by hand.
  ## Manual
 
 ```
