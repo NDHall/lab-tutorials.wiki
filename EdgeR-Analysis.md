@@ -16,7 +16,7 @@ During this walkthrough I will highlight portions of the analysis that you may w
 I will present  a couple options here. One will be fairly manual and appropriate for small analyses, the other will be appropriate for any number of samples. We will be working on the command line specifically zsh. 
 ## Example:
 We will be  comparing a control sample `S*.sf` to our treatment or in our case herbicide resistant sample 
-`R*.sf`.
+`R*.sf`. The counts were produced in `Salmon` and the 4th column is in `TPM`. We will be getting this column out. Also `Salmon` outputs `quant.sf` files these have headers. Not all counting programs will return your data with headers so be mindful of this. 
 
 Let's see what we are working with.
 ``` ls *sf
@@ -87,7 +87,8 @@ mv tmp count_table
 
 ```
 
-This seems like a a lot of code of a fairly straightforward process. It is also not terribly elegant. So why do it? The reason I write out code loops like this is so that I am sure that everything is uniform. If I have to rename 40 columns in spreadsheet, what are the odds that I will lose my place or introduce a typo? My personal answer is I would rather spend 15 minutes on coding it instead of 30 minutes typing it in by hand, though everyone has their own preferences.
+This seems like a a lot of code of a fairly straightforward process. It is also not terribly elegant. So why do it? The reason I write out code loops like this is so that I am sure that everything is uniform. If I have to rename 40 columns in spreadsheet, what are the odds that I will lose my place or introduce a typo? My personal answer is I would rather spend 15 minutes on coding it instead of 30 minutes typing it in by hand only to discover that I made a mistake. Though, everyone has their own preferences.
+
 ---------------------------------------------------------------------------------------------------------
 # 2. Loading the Data into R
 
@@ -118,8 +119,8 @@ y <- DGEList(counts = x,group = group)
 y$samples
 ```
 --------------------------------------------------------------------------------------------------------
-
-
+# 3. Quality Control
+Counts are in 
 
 
 
