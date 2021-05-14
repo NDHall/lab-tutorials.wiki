@@ -235,7 +235,7 @@ qlf.groupB.v.groupA <- glmQLFTest(fit, coef=2)
 
 
 
-#5. Output Data: Write tables back out for downstream processing
+# 5. Output Data: Write tables back out for downstream processing
 
 Write your DEG 
 ```
