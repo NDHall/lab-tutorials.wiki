@@ -78,7 +78,12 @@ $ makeblastdb -in Bs_v2_genome.fasta -dbtype nucl
 ### command and sample output
 
 ```
-blast]$ blastp -query ABCC8.prot.fasta  -db Bs_v2_OGS.protein.faa -outfmt 7 | head 
+ blastp -query ABCC8.prot.fasta  -db Bs_v2_OGS.protein.faa -outfmt 7 -task blastp
+```
+
+Output:
+
+```
 # BLASTP 2.10.0+
 # Query: MT249005.1 Echinochloa colona isolate A ABCC8 (ABCC8) Proteins
 # Database: Bs_v2_OGS.protein.faa
@@ -92,8 +97,35 @@ MT249005.1	Bs.00g231840.m01	22.150	307	200	5	1137	1430	595	875	7.88e-13	73.9
 
 ```
 
-* So there is a lot of information here to deal with. First notice that we are only looking at the first 10 lines of output. This is to make the output more bitesized. The full output is 390 lines long. A fairly small output for computers, but a real pain to scroll through. I have also chosen `-outfmt 7` this outputs blast results in a tab delimited format with labels. The labels are really useful especially as you are starting out, or if you are using custom columns. More on this later. 
+* So there is a lot of information here to deal with. First notice that we are only looking at the first 10 lines of output. This is to make the output more bitesized. The full output is 390 lines long. A fairly small output for computers, but a real pain to scroll through. I have also chosen `-outfmt 7` this outputs blast results in a tab delimited format with labels. The labels are really useful especially as you are starting out, or if you are using custom columns. More on this later. The final flag I used was `-task blastp`.
 
+### `-task`
+The task flag allows you to control how the database is searched. For example in `blastp` we have following options.
+> -task <String, Permissible values: 'blastp' 'blastp-fast' 'blastp-short' >
+>   Task to execute
+>   Default = `blastp'
+
+
+While the `blastp` flags are fairly descriptive I want to take some time to dig into the the `blastn` options. In `blastn` we find the following options:
+> -task <String, Permissible values: 'blastn' 'blastn-short' 'dc-megablast'
+>                'megablast' 'rmblastn' >
+
+From How To BLAST Guide:
+>megablast: for sequence identification, intra-species comparison
+
+>discontiguous megablast: for cross-species comparison, searching with coding sequences 
+
+>blastn: for searching with shorter queries, cross->species comparison
+
+rmblast is for `repeatmasker` and `repeatmodeler`. From BLAST Release Notes:
+> RMBlast is a RepeatMasker compatible version of the standard
+> NCBI BLAST suite.  The primary difference between this 
+> distribution and the NCBI distribution is the addition of a new
+> program "rmblastn" for use with RepeatMasker and RepeatModeler. 
+
+Finally `blastn-short` is for short sequences:
+
+For more information on all these options see [Table C2](https://www.ncbi.nlm.nih.gov/books/NBK279684/table/appendices.T.blastn_application_options/)
 
 
 ### Output Breakdown
