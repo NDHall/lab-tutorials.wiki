@@ -1,6 +1,6 @@
 # Motivation
 
-Blast is extremely useful tool. Its use is basis for many bioinformatics analysis and pipelines. You will want to be able to use the BLAST+ suite of programs so that you can perform local searches on unpublished sequences or batch searches of thousands of sequences on custom databases. In the Patterson Lab, you may be asked to locate and extract genes or proteins from a dataset. Here I will model a way to do just this from scratch. 
+Blast is extremely useful tool. Its use is basis for many bioinformatics analyses and pipelines. You will want to be able to use the BLAST+ suite of programs so that you can perform local searches on unpublished sequences or batch searches of thousands of sequences on custom databases. In the Patterson Lab, you may be asked to locate and extract genes or proteins from a dataset. Here I will model a way to do just this from scratch. 
 ----------------------------------------------------------------------------------
 # Objectives
  1. Load BLAST+
