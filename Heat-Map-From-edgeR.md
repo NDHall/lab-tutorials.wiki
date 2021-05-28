@@ -5,31 +5,30 @@ Visualization can be challenging when running multi-factorial differential expre
 
 # Data Prep in Spreadsheet
 
-     There are couple options we can use here. You could do it by eye reading and searching your data that you have opened in your spreadsheet
-     or you can use forumula `=VLOOKUP()`. Here is a link to a video introduction [vlookup](https://www.youtube-nocookie.com/embed/OoNEoSARCh4) `VLOOKUP` is insanely useful, if  you haven't used it yet, I suggest taking a moment and working with it. 
+There are couple options we can use here. You could do it by eye reading and searching your data that you have opened in your spreadsheet
+or you can use the  `=VLOOKUP()` formula. I have seen this performed on genome scale datasets, so it most cases it can server our purposes. Here is a link to a video introduction [=VLOOKUP()](https://www.youtube-nocookie.com/embed/OoNEoSARCh4).  It is insanely useful, if  you haven't used it yet, I suggest taking a moment and working with it. 
 
-Once you have all your gene values together,look over the list of genes and filter them based on a sensible set of criteria. It's important that you record your criteria, so they can be reported when publish results! make gene list that only has log fold change [lfc] for my three comparisons for all significantly DE genes expressed in all 7 comparisons, then read it into `R`.
+Once you have all your gene values together, look over the list of genes and filter them based on a sensible set of criteria. It's important that you record your criteria, so they can be reported when publish results! make gene list that only has log fold change (lfc) for my three comparisons for all significantly DE genes expressed in all 7 comparisons, then read it into `R`.
 
 ---------------------------------------------------------------------------
-# HeatMap
+# In R
 
 ## Control Your Environment
+Turn on debugging mode
 ```
-#Turn on debugging mode 
-
-options(error = recover) #You can probably get away without this
-
-#remove any data that R loaded from your last session. 
+options(error = recover) #You can probably get away without this but just to be safe we will leave it on.
+```
+remove any data that R loaded from your last session. 
+```
 rm(list=ls())
 ```
+Set your working directory. Optional but setting your working directory close to your data means fewer very long path names in your history
 ```
-#Set your working directory. I commented it out so the code could be copy and pasted without error.
-# setwd("~/Desktop/MyAwesomeProject") # Optional but setting your working directory close to your data means fewer very long path names in your history
+setwd("~/Desktop/MyAwesomeProject") 
 ```
-```
-# load the needed libraries, 
-# You may have to install these
+Load the needed libraries.  You may have to install these, I had to install several as they are not default packages in most R distributions.
 
+```
 library(pheatmap)
 library(magrittr)
 library(viridis)
@@ -38,7 +37,11 @@ library(RColorBrewer)
 ```
 
 ## Load Data
-
+When loading the data, 
+*  `header = TRUE` indicates we have labeled our data in the first row.
+* `stringsAsFactors = FALSE` This is to avoid reading in numbers as strings. We want numbers to have numeric properties when read into our matrix
+* `sep = "\t"` tells `R` which character delimits columns
+* `row.names = "GeneID"` is a the name in column that contains the gene ids.
 ```
 genelist <- read.delim("stress_counts.txt",
                        header = TRUE,
@@ -47,17 +50,13 @@ genelist <- read.delim("stress_counts.txt",
                        row.names = "GeneID") %>%
   as.matrix()
 ```
- When loading the data, 
-*  `header = TRUE` indicates we have labeled our data in the first row.
-* `stringsAsFactors = FALSE` This is to avoid reading in numbers as strings. We want numbers to have numeric properties when read into our matrix
-* `sep = "\t"` tells `R` which character delimits columns
-* `row.names = "GeneID"` is a the name in column that contains the gene ids.
+ 
 
 ## Normalize data by calculating z score.
-Something to note here, is that if all samples are overexpressed or underexpressed to the same degree for a gene they will get a score of ~ 0. So there are instances when this type of normalization can hide a signal you may be looking for. I highly suggest looking at your data before and after this process!
+Something to note here, is that if all samples are over-expressed or under-expressed to the same degree for a gene they will get a score of ~ 0. So there are instances when this type of normalization can hide a signal you may be looking for. I highly suggest looking at your data before and after this process!
 
 
-### Define function for Z score calculation
+## Define function for Z score calculation
 
 ```
 cal_z_score <- function(x){
@@ -92,7 +91,21 @@ sort_hclust <- function(...) as.hclust(dendsort(as.dendrogram(...), type = "min"
 cols_cluster <- sort_hclust(cols_cluster)
 
 ```
-# plot heat map with sorted row and column dendrograms and appropriate cuts
+## Plot Heatmap 
+
+I will highlight some of the less obvious options, that I had to look into. 
+
+* `color` vector of colors used in heatmap in this case `magma` is a vector colors from `viridis`  which is designed with consideration for color blindness. 
+>Use the color scales in this package to make plots that are pretty, better represent your data, easier to read by those with colorblindness, and print well in gray scale. (From viridis R Help)
+It is much easier to use this package then to try and design your own palette. 
+
+* `cutree_rows`	
+>number of clusters the rows are divided into, based on the hierarchical clustering (using cutree), if rows are not clustered, the argument is ignored (R help)
+
+
+* `cutree_cols`	
+>similar to cutree_rows, but for columns (R help)
+
 ```
 pheatmap(genelist_norm, \
          color = magma(299), \
@@ -103,22 +116,14 @@ pheatmap(genelist_norm, \
          gaps_col = c(3,6,9,12))
 ```
 
- Most of of these options are pretty straight forward.
-* `color` vector of colors used in heatmap in this case `magma` is a vector colors from `viridis`  which is designed with consideration for color blindness. 
->Use the color scales in this package to make plots that are pretty, better represent your data, easier to read by those with colorblindness, and print well in gray scale. (From viridis R Help)
-It is much easier to use this package then to try and design your own palette. 
-```
-cutree_rows	
-number of clusters the rows are divided into, based on the hierarchical clustering (using cutree), if rows are not clustered, the argument is ignored
+ 
 
-cutree_cols	
-similar to cutree_rows, but for columns
+## Output the sorted gene list in sorted heatmap order
 ```
-
-#Output the sorted gene list in sorted heatmap order
 out <- pheatmap(genelist_norm, 
 		cluster_rows = genelist_sorted,
                 show_rownames = TRUE,
                 cluster_cols = FALSE)
 ordered.rownames <- rownames(genelist_norm[out$tree_row[["order"]],])
 write.table(ordered.rownames, "ordered.rownames.txt", sep="\t")
+```
