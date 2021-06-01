@@ -115,7 +115,9 @@ pheatmap(genelist_norm, \
          cutree_rows = 4, \
          gaps_col = c(3,6,9,12))
 ```
-
+### Example Output
+Here we some hypothetical family of genes in plants responding to a series of experimental stressors.
+![hypothetical stresses for plant genes](https://github.com/NDHall/lab-tutorials/blob/main/images/pheatmap/DeResponseToStressors.png)
  
 
 ## Output the sorted gene list in sorted heatmap order
