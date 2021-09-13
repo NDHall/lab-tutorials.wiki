@@ -94,7 +94,7 @@ drwxrwxr-x 3 ec2-user ec2-user       21 Sep 13 20:52 ..
 -rw-r--r-- 1 ec2-user ec2-user 89557261 Sep 13 20:58 Erigeron_canadensis.iprscan.tsv
 ```
 
-If we look at `-rw-r--r-- 1 ec2-user ec2-user 89557261 Sep 13 20:58 Erigeron_canadensis.iprscan.tsv` the permissions sections the first three characters after the `d` column tells what the owner of the file can do with the file. Specificlly it tells us that it is not a the user can read and write this file.
+If we look at `-rw-r--r-- 1 ec2-user ec2-user 89557261 Sep 13 20:58 Erigeron_canadensis.iprscan.tsv` the permissions sections the first three characters after the `d` column tells what the owner of the file can do with the file. Specifically it tells us that it is not a the user can read and write this file.
 
 The next column `ec2-user` indicates the owner of the file. In this case it us. 
 
@@ -103,6 +103,14 @@ The third column with a value of 'ec2-user` names the `group` the user is in. Th
 
 # Getting Protein Names Associated With Terms
 
+![interpro scan screen shot cytochrome P450](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/interpro_slide.jpg)
+
+
+For this section we will be using the interpro Accession:IPR036396 for the Cytochrome p450  superfamily, and we will be searching for it in the output provided by `iprscan5 v82`. Documentation on the details of the file format can be found  [here](https://www.ebi.ac.uk/seqdb/confluence/display/JDSAT/Protein+Functional+Analysis+Output+Examples#ProteinFunctionalAnalysisOutputExamples-IPR_TSV_p). What we need to know for this excerise is that 1.) protein names occur more than once. 2.) The protein name will occur in the first column, and the interpro accession will occur the 12th column. So we will begin building our command below to extract all proteins that have been annotated as being in the Cyp450 super-family.
+## Finding with `egrep`
+* Start with ` egrep 'IPR036396' Erigeron_canadensis.iprscan.tsv` You should see the term highlighted in red. You can let your eyes drift over the output and look at what has been returned. You will no doubt begin to recognize some biological terms.  
+
+* Next try this command ` egrep 'iPR036396' Erigeron_canadensis.iprscan.tsv` . What happened? `egrep` is a very powerful program and part of that power is that it makes very precise matches. Default `egrep` is case sensitive. To get around this try `egrep -i 'iPR036396' Erigeron_canadensis.iprscan.tsv`. The `-i` flag makes it case insensitive. 
 
 
 
