@@ -37,6 +37,75 @@ Finally I entered `pwd` which stands for _print working directory_ and the diret
 For this tutorial we will be using public data mounted to our instance as part of a storage device called and S3 bucket this is happening behind the scenes. The important detail is that you can not read or write into the s3 bucket as it is currently configures. 
 
 
+# Set Up
+
+We are now going to create a directory and copy data into it.
+
+First, list out the contents of the directory.
+```
+$ ls
+miniconda3  studies
+
+```
+
+Second, make a new directory
+
+```
+$ mkdir results
+
+$ cd results
+
+$ mkdir iprscan
+
+$ cd iprscan
+
+$ pwd
+/home/ec2-user/results/iprscan
+
+```
+
+Third, copy the results of a previous InterProscan run to our current working directory. For this we will use a relative path that goes through our home directory.
+
+```
+$ cp ~/studies/ipr-select/Erigeron_canadensis.iprscan.tsv  ./
+```
+
+* `cp` is the copy command
+
+* ` ~/` is shorthand for ${HOME} or the home directory. Home is where your stuff is. You can see where your home is at any time by typing * * `echo ${HOME}` into the terminal.
+
+* `~/studies/ipr-select/Erigeron_canadensis.iprscan.tsv` path to file we want to copy
+
+
+* `./` this is the designator for the current directory. We are telling `cp` to put the file `Erigeron_canadensis.iprscan.tsv` in the current directory without renaming it. We could rename it if we wanted. Also, something worth noting is that `cp` is a destructive command it will overwrite a file named `Erigeron_canadensis.iprscan.tsv` if it is in the current directory. `mv` for move functions similarly except the file is moved instead of copied. 
+
+below I have listed out the directory showing all the hidden files. There are Permissions in the first column. By modifying permission we can ensure no one overwrites files.
+* `d` is for directory
+* `r` is for read 
+* `w` is for write
+* `x` is for execute as in run this program. Directories are files and do have executable properties in unix systems.
+
+ 
+```
+$ ls -al 
+total 87460
+drwxrwxr-x 2 ec2-user ec2-user       45 Sep 13 20:58 .
+drwxrwxr-x 3 ec2-user ec2-user       21 Sep 13 20:52 ..
+-rw-r--r-- 1 ec2-user ec2-user 89557261 Sep 13 20:58 Erigeron_canadensis.iprscan.tsv
+```
+
+If we look at `-rw-r--r-- 1 ec2-user ec2-user 89557261 Sep 13 20:58 Erigeron_canadensis.iprscan.tsv` the permissions sections the first three characters after the `d` column tells what the owner of the file can do with the file. Specificlly it tells us that it is not a the user can read and write this file.
+
+The next column `ec2-user` indicates the owner of the file. In this case it us. 
+
+The third column with a value of 'ec2-user` names the `group` the user is in. The fourth column gives us the size `89557261`, The fifth column gives us the date it was created `Sep 13 20:58`. The sixth column provides the file name. 
+
+
+# Getting Protein Names Associated With Terms
+
+
+
+
 
 
 
