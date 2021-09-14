@@ -98,7 +98,7 @@ If we look at `-rw-r--r-- 1 ec2-user ec2-user 89557261 Sep 13 20:58 Erigeron_can
 
 The next column `ec2-user` indicates the owner of the file. In this case it us. 
 
-The third column with a value of 'ec2-user` names the `group` the user is in. The fourth column gives us the size `89557261`, The fifth column gives us the date it was created `Sep 13 20:58`. The sixth column provides the file name. 
+The third column with a value of `ec2-user` names the `group` the user is in. The fourth column gives us the size `89557261`, The fifth column gives us the date it was created `Sep 13 20:58`. The sixth column provides the file name. 
 
 
 # Getting Protein Names Associated With Terms
@@ -116,21 +116,14 @@ For this section we will be using the interpro Accession:IPR036396 for the Cytoc
 
 `egrep` has a `-c` flag that counts the number of lines on which a match occurs. This is different from the number of matches in a file.
 
-for example let's try this code.
+for example let's try this code. You can copy and paste the code below into your terminal
 
 ```
 nano tmp.file
-hello hello hello
-helloworld
-worldhello ollehdlrow
-he head heard hello held 
-hi 
-hello
-# you are now in the the text editor `nano` this is a nice 
-# light weight text editor that lives in the terminal.
-# press CTR+o to save and CTR+x to exit.
-
-$ cat tmp.file
+```
+You just opened a lightweight text editor.
+Paste the words below into the text editor.
+```
 hello hello hello
 helloworld
 worldhello ollehdlrow
@@ -138,6 +131,11 @@ he head heard hello held
 hi 
 hello
 ```
+Now press CTRL+o to save and CTRL+x to exit.
+
+`cat tmp.file` will verify that you were successful it will print the contents of the file to standard out or stdout.
+
+## Excercises with `tmp.file`
 
 * How do the following commands work with the file?
 `egrep  'hello' tmp.file` compared to `egrep -c 'hello' tmp.file`
@@ -341,6 +339,9 @@ g32480.mRNA1	IPR043502	DNA/RNA polymerase superfamily
 ```
 
 Answer: `egrep 'g32480.mRNA1' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 | sort | uniq`
+
+
+
 
 
 
