@@ -112,6 +112,237 @@ For this section we will be using the interpro Accession:IPR036396 for the Cytoc
 
 * Next try this command ` egrep 'iPR036396' Erigeron_canadensis.iprscan.tsv` . What happened? `egrep` is a very powerful program and part of that power is that it makes very precise matches. Default `egrep` is case sensitive. To get around this try `egrep -i 'iPR036396' Erigeron_canadensis.iprscan.tsv`. The `-i` flag makes it case insensitive. 
 
+## Counting with `egrep`
+
+`egrep` has a `-c` flag that counts the number of lines on which a match occurs. This is different from the number of matches in a file.
+
+for example let's try this code.
+
+```
+nano tmp.file
+hello hello hello
+helloworld
+worldhello ollehdlrow
+he head heard hello held 
+hi 
+hello
+# you are now in the the text editor `nano` this is a nice 
+# light weight text editor that lives in the terminal.
+# press CTR+o to save and CTR+x to exit.
+
+$ cat tmp.file
+hello hello hello
+helloworld
+worldhello ollehdlrow
+he head heard hello held 
+hi 
+hello
+```
+
+* How do the following commands work with the file?
+`egrep  'hello' tmp.file` compared to `egrep -c 'hello' tmp.file`
+
+*Notice that it is counting lines that contain at least one instance of `hello` but a line with `hello hello` still only gets counted once.*
+
+* We can use `egrep` to pull all protein names that occur along with the target InterPro accession `IPR036396` .
+
+
+## Get a list of terms with `egrep` and `cut`
+
+`cut` is a useful program that can return columns based on `\t` delimited columns. So we can return, protein name, interpro accession, and interpro name and ignore all the other columns.
+
+```
+$ egrep 'IPR036396' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 
+g11338.mRNA1	IPR036396	Cytochrome P450 superfamily
+g11338.mRNA1	IPR036396	Cytochrome P450 superfamily
+g15481.mRNA1	IPR036396	Cytochrome P450 superfamily
+g15481.mRNA1	IPR036396	Cytochrome P450 superfamily
+g31903.mRNA1	IPR036396	Cytochrome P450 superfamily
+g31903.mRNA1	IPR036396	Cytochrome P450 superfamily
+g8772.mRNA1	IPR036396	Cytochrome P450 superfamily
+g8772.mRNA1	IPR036396	Cytochrome P450 superfamily
+g40494.mRNA1	IPR036396	Cytochrome P450 superfamily
+g40494.mRNA1	IPR036396	Cytochrome P450 superfamily
+g24873.mRNA1	IPR036396	Cytochrome P450 superfamily
+```
+
+If we look at this now readable output we can observe something. First of all, looks like protein names sometimes occur more than once.
+so if we just counted lines with `egrep -c` we would over count the number of proteins. How can we avoid this? 
+
+
+`sort|uniq` is powerful pair of programs. First it sorts the output so all identical values are next to each other. Then, `uniq` collapses all identical values that are next to each other. 
+
+
+```
+$ egrep 'IPR036396' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 | sort | uniq | head
+g10222.mRNA1	IPR036396	Cytochrome P450 superfamily
+g102.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10300.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10314.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10370.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10371.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10373.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10378.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10379.mRNA1	IPR036396	Cytochrome P450 superfamily
+g10380.mRNA1	IPR036396	Cytochrome P450 superfamily
+```
+
+We can now see that the names are sorted into alphabetical order and each only occurs once in the list we are viewing. We can use `wc` which returns counts for `<characters> <words> <lines>`. If we want to see just the line count we can use the `-l` flag. 
+
+Try these two commands.
+
+* not uniqued ` egrep 'IPR036396' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 |wc -l` did you get `749` ?
+
+* uniqued `egrep 'IPR036396' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 |sort | uniq | wc -l ` did you get `348` ?
+
+* If you did not get the expected values, take a minute check through your code, or ask someone close by for help. 
+
+
+# A list of Proteins 
+
+We will now make a list of proteins and use `samtools`. `samtools` is an extremely useful suite of programs that can be used manipulate short-read alignments, and fasta files.
+
+## getting the list
+
+We will build on the set of commands we used before, with a critical change, see if you can spot it. What does it mean?
+`egrep 'IPR036396' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 |sort | uniq ` 
+
+If the command worked it made a long list but it printed it to your screen or more formally standard out or stdout. We can catch stdout with  the `>` character, you can call it a redirect. It redirects the output from the screen into a file that you name.
+
+`egrep 'IPR036396' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 |sort | uniq > IPR036396_protein_names.txt ` 
+ 
+
+```
+$ ls -thor
+total 86M
+-rw-r--r-- 1 ec2-user 86M Sep 13 21:04 Erigeron_canadensis.iprscan.tsv
+-rw-rw-r-- 1 ec2-user  87 Sep 13 22:58 tmp.file
+-rw-rw-r-- 1 ec2-user 18K Sep 14 00:15 IPR036396_protein_names.txt
+```
+
+We can see that there are the expected number of protein names in the file.
+```
+$ wc -l * 
+  568996 Erigeron_canadensis.iprscan.tsv
+     348 IPR036396_protein_names.txt
+       6 tmp.file
+  569350 total
+(base) [ec2-user@ip-10-0-7-145 iprscan]$ 
+```
+
+Now let's see what is in the file.
+
+```
+$ head IPR036396_protein_names.txt 
+g10222.mRNA1
+g102.mRNA1
+g10300.mRNA1
+g10314.mRNA1
+g10370.mRNA1
+g10371.mRNA1
+g10373.mRNA1
+g10378.mRNA1
+g10379.mRNA1
+g10380.mRNA1
+```
+
+We have names now how do we get sequences out. We can use a file of sequences for other analyses such as `blast+`.
+
+## Fasta format
+
+Fasta format is one of my favorite file formats. It is simple, yet so useful. Loosely defined, fasta files have a header line that starts with `>` Which is immediately followed by the sequence name. If there is a space, everything after the space is a note 
+
+```
+>g1.mRNA1 this is a note. It can be quite long!
+MTLVGSFVGKRLAFPFVRFHAFRLWKNYGLVDVVLNNQGRFYFKFNNAEGMEFVIKNRPWFRNDIPILLK
+KREVGIENDRIRPTYVHMWVNIYDLDATMWDYDILSHITSVIGVPVALDRFTEEMIEKKSGRALFARVLI
+KVSADHDIPAFVEALVLGKMQKFRLQYIWKPDRCSHCAIFGHKFLDFIDRPKSAEGMEAGAPKATPATEA
+GPSGTKTHDSQVPQDEQGLQQPKKRRRRAKKSQVAAGIQIPKPRVRYVPKVTEQPAKSKGKAPITTPDTS
+NSTDSFQPVRVTPDTHSGTCATPQQDIPPNSAQGITTNNPYDALCGLNTDDVSIPSAPSTQQDPAYTNLG
+EEEDVESDTGGNAQFMKLDG
+>g2.mRNA1
+MAAVSNEGGGTRINFVQIEGRGETNVVAPSENPNRPLFSFPPHTTATVAPAGHHGVTDGSPQPTLQPDGS
+GSGSAAPTDSLRVNVSTENPRSPIFTFLPPITTSSPPPTTTLSATVGSAEITHKLYRTTHVTPLVNLDRM
+SDFLQEQLQKANKVNESTFSGSPNPFSYSTNTGATLSHATSLVDQVDDTFSIGVHTSSNDNVNVEIFLDK
+ISHAADMQNDINISSAGPTDILDDDGNVRVVLDDDDGVPPITDSHFATSSPKGTQTPNTFANLFKEAANI
+HRTGKLRFIPLVFTEIGTRHAVIPDDLIVKQSEKWLLTLVGSFVGKRPAFPFVRFHAFRLWKKYGLVDVV
+LNNQGRFYFKFDNTEGMDFVIKNRPWLFNDVPVLLKKWEVGIENDKIRPTYVHMWVNIYDLDATMWDYDI
+LSHITSVIGVPIVLDKFTEEMIEKKSGRALFARVLIKAHLALRHMIHRSHRMSRAFRSPRGEGKRAKKAQ
+VAAGIQIPKPRVRYVPKVPQQPANSKGKAPITTPDTSDSTDSFQQVRVTPDTHSGTRAAPQQDIPSTSAP
+GITTGNPYDALCRLNNDDVSIPSAPSTQQDLTYTDPGEEEDVESDTGGNAQFMKLDG
+>g3.mRNA1
+MTTAALTSTATVGGGRFNFCGSSASSSSYYCYYYNPPPQRRRRRRRRLVASSSSSSPDPLGNDNDKNKKQ
+QQIDDEDDDENQMSVSVIKKRLVDANPVGLGRRSRQLFDEAWRKFSELGQISRTTLTNDDILLIQQGGPM
+CEFAIPGAQNTTVLVVGATSRVGRIVVRKLMLRGYSVKALVRNAEQDVVDMLPTSVKIVIGDVGDPATLR
+VAVQGCNKIIYCATARSSITVDLNRVDYQGVYNLSKAFQDYNNKLAQLRAGKSSKSKLTLAKFKSADSLN
+GWEVRKGTYFQDAVAAKYDGGMDAKFEFSESGDAIFSGYVFTRGGYVELSTKLSLPLGSTLDRYEGLVLS
+IGGNGRSYVLIVESASSADTSQSNLYFSRISTKVGFCRVRVPFSSFRAVNPADPPLDPFHIHTLTIRFEP
+RRQRPAEGPVGTNQDMRSFQMILEYIKALPTGQETDFILVSCTGSGIESSRREQVLRAKKAGEDSLRRSG
+LGYTIIRPGPLMEEPGGQRALIFDQGNRISQGISCADVADICVKALHDSTARNKSFDVCYEYVAEPGKEL
+YELVAHLPDKANNYLTPALSALEKNT
+```
+## `samtools faidx`
+Looking at this file structure it will be challenging to get the sequences out using standard bash commands. Though not impossible, it is not the focus of what we are doing here. Let's let `samtools` do the heavy lifting.
+```
+$ samtools faidx
+Usage: samtools faidx <file.fa|file.fa.gz> [<reg> [...]]
+Option: 
+ -o, --output FILE        Write FASTA to file.
+ -n, --length INT         Length of FASTA sequence line. [60]
+ -c, --continue           Continue after trying to retrieve missing region.
+ -r, --region-file FILE   File of regions.  Format is chr:from-to. One per line.
+ -i, --reverse-complement Reverse complement sequences.
+     --mark-strand TYPE   Add strand indicator to sequence name
+                          TYPE = rc   for /rc on negative strand (default)
+                                 no   for no strand indicator
+                                 sign for (+) / (-)
+                                 custom,<pos>,<neg> for custom indicator
+     --fai-idx      FILE  name of the index file (default file.fa.fai).
+     --gzi-idx      FILE  name of compressed file index (default file.fa.gz.gzi).
+ -f, --fastq              File and index in FASTQ format.
+ -h, --help               This message.
+
+```
+
+1. Begin by copying the file into our current directory. use `cp` and the path to the file `~/studies/ipr-select/Erigeron_canadensis.aa`
+2. Now index the the .aa file using samtools fasta index utility. `samtools faidx  Erigeron_canadensis.aa` It creates a `.fai` file. The second column of the `.fai` file is the length of each sequence. This is a pretty cool little feature!
+3. Give list of protein names to samtools. `samtools faidx -r IPR036396_protein_names.txt  Erigeron_canadensis.aa -o IPR036396_Erigeron_canadensis.aa`
+4. confirm that you retrieved `348` accessions using `egrep`
+
+### More `samtools faidx` tricks
+
+1. We can use `sort` to find the 10 longest and 10 shortest proteins in the list. To do this we will have to sort numerically `-n` and use column 2 `-k2`
+2.  To get the ten shortest we use `sort -k2 -n  Erigeron_canadensis.aa.fai | cut -f -2 | head `. Did you get `66` for shortest sequence?
+3.  To get the ten longest we use `sort -k2 -n  Erigeron_canadensis.aa.fai | cut -f -2 | tail `. Did you get `8304` for the longest?
+
+#### Bonus: What is the likely function of the longest protein? Is it predicted by iprscan?
+Can you produce this list?
+```
+g32480.mRNA1
+g32480.mRNA1	IPR000477	Reverse transcriptase domain
+g32480.mRNA1	IPR001356	Homeobox domain
+g32480.mRNA1	IPR001584	Integrase, catalytic core
+g32480.mRNA1	IPR001878	Zinc finger, CCHC-type
+g32480.mRNA1	IPR003106	Leucine zipper, homeobox-associated
+g32480.mRNA1	IPR009057	Homeobox-like domain superfamily
+g32480.mRNA1	IPR012337	Ribonuclease H-like superfamily
+g32480.mRNA1	IPR013103	Reverse transcriptase, RNA-dependent DNA polymerase
+g32480.mRNA1	IPR017970	Homeobox, conserved site
+g32480.mRNA1	IPR021109	Aspartic peptidase domain superfamily
+g32480.mRNA1	IPR025724	GAG-pre-integrase domain
+g32480.mRNA1	IPR036397	Ribonuclease H superfamily
+g32480.mRNA1	IPR036875	Zinc finger, CCHC-type superfamily
+g32480.mRNA1	IPR041373	Reverse transcriptase, RNase H-like domain
+g32480.mRNA1	IPR041577	Reverse transcriptase/retrotransposon-derived protein, RNase H-like domain
+g32480.mRNA1	IPR041588	Integrase zinc-binding domain
+g32480.mRNA1	IPR043128	Reverse transcriptase/Diguanylate cyclase domain
+g32480.mRNA1	IPR043502	DNA/RNA polymerase superfamily
+
+```
+
+Answer: `egrep 'g32480.mRNA1' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 | sort | uniq`
+
+
 
 
 
