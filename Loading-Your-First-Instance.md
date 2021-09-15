@@ -5,7 +5,7 @@
 2. Have your username and password ready.
 
 
-3. Go to [iwgctraining.com](https://www.iwgctraining.com) and login.
+3. Go to [www.iwgctraining.com](https://www.iwgctraining.com) and login.
 
 4. Once your are logged in you will see the dashboard.
 
@@ -13,7 +13,7 @@
 
 1. Select the `SSH Keys` button on the vertical ribbon. 
 
-![https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/ssh_key_dashboard.png](dashboard)
+![dashboard](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/ssh_key_dashboard.png)
 
 2. Click `Create Key` button in the upper right corner of the screen.
 ![https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/create_key_button.png](create key))
