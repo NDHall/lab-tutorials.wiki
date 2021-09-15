@@ -16,7 +16,8 @@ If you are using a Mac Operating System you will have access to a terminal. Star
 cd ${HOME}; if [ ! -d iwgc_ssh_keys ]; then mkdir iwgc_ssh_keys ; fi && cd iwgc_ssh_keys
 ```
 
-You can move this somewhere else like Desktop, Downloads etc ...
+You can move this somewhere else like Desktop, Downloads etc ... if you would like.
+
 # Connect to Service Work Bench
 You are now ready to load your first instance follow this [link](https://github.com/NDHall/lab-tutorials/wiki/Loading-Your-First-Instance)to 
  continue.
