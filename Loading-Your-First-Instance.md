@@ -9,7 +9,7 @@
 
 4. Once your are logged in you will see the dashboard.
 
-# Generate SSH Key for the conference
+# Generate SSH Key 
 
 1. Select the `SSH Keys` button on the vertical ribbon. 
 
@@ -25,5 +25,12 @@
 4. Save your ssh key to the folder you decided on earlier. As part of security on AWS, the private ssh key can only be downloaded once. So be sure you note where you have saved. Also, make sure the downloaded file ends in `.pem`.
 ![download your key](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/download_ssh_key.png)
 
+# Load Study
 
+All studies will load in a similar manner. For this example we are going to use the Command Line 101 module. If you are enrolled in a different course, the process will be similar. 
 
+1. Click on `Studies` 
+![studies](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/workspace_dashboard.png)
+
+2. Click on `Organization`.
+![organization](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_organization.png)
