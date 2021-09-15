@@ -30,7 +30,32 @@
 All studies will load in a similar manner. For this example we are going to use the Command Line 101 module. If you are enrolled in a different course, the process will be similar. 
 
 1. Click on `Studies` 
-![studies](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/workspace_dashboard.png)
+
+![studies](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_dashboard.png)
 
 2. Click on `Organization`.
+
 ![organization](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_organization.png)
+
+3. Select the data appropriate to your module. In this case it is Command Line 101.
+
+![select data](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_select_data.png)
+
+4. Select the LinuxWorkspace image.
+
+![select compute type](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_select_compute_01.png)
+
+5. Select `Next`
+
+![select next](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_select_compute_02.png)
+
+6. Fill in the Create Workspace form. 
+
+![hits on workspace configuration](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_create_workspace.png)
+
+7. AWS will now build an instance for you to use. This will take some time. Expect to wait about 5 minutes.
+
+![Waiting](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/workspace_pending.png) 
+
+
+
