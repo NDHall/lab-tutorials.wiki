@@ -1,6 +1,6 @@
 # Preparation
 
-1. Make sure you have a terminal open and in the directory you plan to save your SSH key for the conference. If you need instructions on how to do that visit (this helpful.lin.com). 
+1. Make sure you have a terminal open and in the directory you plan to save your SSH key for the conference.
 
 2. Have your username and password ready.
 
@@ -57,7 +57,7 @@ All studies will load in a similar manner. For this example we are going to use 
 
 6. Fill in the Create Workspace form. 
 
-![hits on workspace configuration](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_create_workspace.png)
+![workspace configuration](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/studies_create_workspace2.png)
 
 7. AWS will now build an instance for you to use. This will take some time. Expect to wait about 5 minutes.
 
@@ -89,7 +89,8 @@ The authenticity of host 'ec2-user@ec-somestringofnumbers-0.compute-1.amazonaws.
 ECDSA key fingerprint is SHA256:yx56youProbablyDontNeedToReadThisPartHexaSomething8x.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
-Enter `yes` it is okay.
+
+Enter `yes` by typing. It is okay.
 
 6. Then you will see this
 
@@ -106,7 +107,7 @@ Mounting internal study "module01" at "/home/ec2-user/studies/module01"
 ```
 
 
-If you get an error message like the one below, it means that you need to `chmod 600` your `.pem` file.
+* If you get an error message like the one below, it means that you need to `chmod 600` your `.pem` file.
 
 
 ```
