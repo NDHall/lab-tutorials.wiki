@@ -20,7 +20,7 @@
 
 3. Pick a descriptive name, give your future self a hint about the function of the key and hit `Create Key` button. 
 
-![name your ssh key](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/name_your_key.png) 
+![name your ssh key](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/key_create_training_spcheck.png) 
 
 4. Save your ssh key to the folder you decided on earlier. As part of security on AWS, the private ssh key can only be downloaded once. So be sure you note where you have saved. Also, make sure the downloaded file ends in `.pem`.
 ![download your key](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/download_ssh_key.png)
