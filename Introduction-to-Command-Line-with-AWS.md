@@ -342,7 +342,7 @@ Answer: `egrep 'g32480.mRNA1' Erigeron_canadensis.iprscan.tsv | cut -f 1,12,13 |
 
 # GO Terms for Target Proteins
  
-Now we can use can get the GO Terms associated with the proteins in this InterPro super-family. To do this we will need a little knowledege about regular expressions or regex. Regular expressions provide us with a way to match patterns without knowing ahead of time all possible values. As long as the the text matches the pattern it can be returned. From wikipedia we can get a nice introduction to the characters.
+Now we can use can get the GO Terms associated with the proteins in this InterPro super-family. To do this we will need a little knowledge about regular expressions or regex. Regular expressions provide us with a way to match patterns without knowing ahead of time all possible values. As long as the the text matches the pattern it can be returned. From wikipedia we can get a nice introduction to the characters.
 
 
 
@@ -360,10 +360,51 @@ Now we can use can get the GO Terms associated with the proteins in this InterPr
 |{m,n} |	Matches the preceding element at least m and not more than n times. For example, a{3,5} matches only "aaa", "aaaa", and "aaaaa". This is not found in a few older instances of regexes. BRE mode requires \{m,n\}.|  
 
 
+We can use these patterns to build an `egrep` command that captures all unique GO terms. 
+
+We will build this command one step at a time. I have formatted these for cutting pasting, so you can think about what each step is doing. I encourage you to read the help menus and nail down what each flag does, and what would happen if you changed it.
+
+```
+cut -f 14 IPR036396_iprscan.tsv 
+``` 
+
+```
+cut -f 14 IPR036396_iprscan.tsv  | wc -l 
+# The command should return 7407
+
+```
+
+```
+ cut -f 14 IPR036396_iprscan.tsv  | sort | uniq 
+```
+
+```
+ cut -f 14 IPR036396_iprscan.tsv  | sort | uniq | wc -l 
+# The command should return 50 
+```
 
 
+```
+cut -f 14 IPR036396_iprscan.tsv  | sort | uniq |egrep -o 'GO.[0-9]*' | sort | uniq
+```
 
+```
+cut -f 14 IPR036396_iprscan.tsv  | sort | uniq |egrep -o 'GO.[0-9]*' | sort | uniq | wc -l   
+#  Terms 63
 
+```
 
+```
+cut -f 14 IPR036396_iprscan.tsv  | sort | uniq |egrep -o 'GO.[0-9]*' | sort | uniq > IPR036396_GOterms.txt
+```
 
+### Things to Consider
 
+1. How does regular expression  'GO.[0-9]*' capture all the GO terms?
+2. What is diffrent about how `egrep` is returning matches in this instance?
+3. Is this file appropriate for GO Term enrichment analysis?
+4. Could it be modified to be appropriate for GO Term enrichment analysis?
+
+# Conclusion
+
+Today you have practiced using the command line to manipulate files and data. This is a valuable skill for dealing with genomic data in a BASH environment, an environment common to genomic analysis. 
