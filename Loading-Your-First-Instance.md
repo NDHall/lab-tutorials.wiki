@@ -16,7 +16,7 @@
 ![dashboard](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/ssh_key_dashboard.png)
 
 2. Click `Create Key` button in the upper right corner of the screen.
-![https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/create_key_button.png](create key))
+![create key](https://github.com/NDHall/lab-tutorials/blob/main/images/introduction_cli/create_key_button.png)
 
 3. Pick a descriptive name, give your future self a hint about the function of the key and hit `Create Key` button. 
 
