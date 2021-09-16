@@ -1,5 +1,3 @@
-# In Progress
-
 # Download MobaXterm
 
 In my experience MobaXterm is a very nice terminal emulator. The `Home Edition` will be sufficient for our needs. I strongly suggest using MobaXterm even if you are already running Windows subsystem linux on your machine, because it will make it easier to trouble shoot during the sessions.
